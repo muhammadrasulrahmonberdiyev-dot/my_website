@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sun'iy Intelekt Savollari | AI Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-robot"></i> Sun'iy Intelekt yordamida o'quvchilar bilimini aniqlash'</h1>
+            <div class="user-info">
+                <span id="user-name">Foydalanuvchi</span>
+                <span id="user-score">Ball: <strong>0</strong></span>
+                <span id="user-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </span>
+                <button id="dark-mode-toggle"><i class="fas fa-moon"></i></button>
+                <button id="leaderboard-toggle"><i class="fas fa-trophy"></i> Reyting</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div id="progress-bar" class="progress-bar"></div>
+        <span id="progress-text">0 / 50</span>
+    </div>
+
+    <!-- Quiz Container -->
+    <main class="quiz-container">
+        <div class="question-container">
+            <h2 id="question-number">Savol 1</h2>
+            <h3 id="question-text">Sun'iy intellekt nima?</h3>
+
+            <!-- Media (Video/Image) -->
+            <div class="media-container">
+                <video id="question-media-video" controls style="display: none;">
+                    <source src="" type="video/mp4">
+                </video>
+                <img id="question-media-image" src="" alt="AI Image" style="display: none;">
+            </div>
+
+            <!-- Options -->
+            <div class="options">
+                <button class="option" data-option="A">
+                    <span class="option-letter">A)</span>
+                    <span class="option-text">Kompyuterlar tomonidan bajariladigan inson aqli faolligi</span>
+                </button>
+                <button class="option" data-option="B">
+                    <span class="option-letter">B)</span>
+                    <span class="option-text">Faqat robotlar uchun mo'ljalangan dastur</span>
+                </button>
+                <button class="option" data-option="C">
+                    <span class="option-letter">C)</span>
+                    <span class="option-text">Inson miyasining toʻliq nusxasi</span>
+                </button>
+                <button class="option" data-option="D">
+                    <span class="option-letter">D)</span>
+                    <span class="option-text">Faqat oʻyinlar uchun ishlatiladigan texnologiya</span>
+                </button>
+            </div>
+
+            <!-- Help Button -->
+            <button id="help-button" class="help-button">
+                <i class="fas fa-question-circle"></i> Yordam olish
+            </button>
+
+            <!-- Navigation Buttons -->
+            <div class="navigation">
+                <button id="prev-button" class="nav-button" disabled><i class="fas fa-chevron-left"></i> Oldingi</button>
+                <button id="next-button" class="nav-button">Keyingi <i class="fas fa-chevron-right"></i></button>
+                <button id="submit-button" class="nav-button" style="display: none;">Tugatish</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- User Name Modal -->
+    <div id="user-name-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Ismingizni kiriting</h2>
+            <input type="text" id="user-name-input" placeholder="Ismingizni kiriting...">
+            <button id="save-user-name" class="save-button">Saqlash</button>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="help-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Yo'nalish beruvchi matn</h3>
+            <p id="help-text"></p>
+        </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div id="results-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Natijalar</h2>
+            <div id="results-content">
+                <p>Siz <strong id="final-score">0</strong> ball to'pladingiz!</p>
+                <p>To'g'ri javoblar: <strong id="correct-answers">0</strong> / 50</p>
+                <p>Reyting: <span id="final-rating"></span></p>
+            </div>
+            <button id="restart-button" class="restart-button">Qayta boshlash</button>
+        </div>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div id="leaderboard-modal" class="modal">
+        <div class="modal-content leaderboard-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-trophy"></i> Reyting jadvali</h2>
+            <div id="leaderboard-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>O'rin</th>
+                            <th>Ism</th>
+                            <th>Ball</th>
+                            <th>To'g'ri javoblar</th>
+                            <th>Reyting</th>
+                            <th>Sana</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <!-- Reyting jadvali qatori shu yerga qoʻshiladi -->
+                    </tbody>
+                </table>
+            </div>
+            <button id="close-leaderboard" class="close-button">Yopish</button>
+        </div>
+    </div>
+
+    <!-- Timer -->
+    <div id="timer" class="timer">Vaqt: <span id="time-left">60</span> soniya</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
